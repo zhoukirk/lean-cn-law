@@ -115,7 +115,7 @@
 
 - `all_resolved_refs_sound`（在既有 274 处基础上新增《公司法》84 处体内交叉引用，全库累计 **358 处**唯一去重目标经证明全部真实存在且现行有效，另有 1 处已废止历史引用及 329 处《民法典》跨编外部引用）。
 
-### 2. 语义建模与证明映射（共 46 条公开语义定理 + 2 条骨架定理）
+### 2. 语义建模与证明映射（共 80 条公开语义定理 + 2 条骨架定理）
 
 | 法定条款项 | 规范主题 | Lean 4 建模符号 | 核心证明定理 |
 |---|---|---|---|
@@ -129,5 +129,10 @@
 | 《公司法》第15条第3款（联动《担保制度解释》第10条及补丁） | 特定全员回避场景（含 `.guaranteedControllerControlsAll`）内部决议空集与一人股份公司空白 | `art15GuaranteePasses`, `GuaranteeCompanyProfile`, `securityInterpArt10BarsProceduralDefense`, `art15GuaranteePatched` | `art15_empty_eligible_impossible`, `art15_security_interp_gap_for_one_person_jsc`, `art15_patched_unblocks_empty_set`, `art15_patched_agrees_when_eligible_pos` |
 | 《公司法》第152条第1款 | 授权资本制“三年内 50%”普通股股本数量占比（静态累计 vs 假设动态滚雪球） | `authCapStaticValid`, `applyDynamicTranches` | `art152_dynamic_two_tranches_dilutes_below_half`, `art152_static_preserves_two_thirds_share_ratio` |
 | 《公司法》第116条第2–3款、第103条、第104条 | 限定前提下股份公司股东会无最低出席门槛 vs 成立大会过半出席门槛 | `jscResolutionPasses`, `foundingMeetingPasses` | `art116_zero_quorum_single_share_passes`, `art103_founding_meeting_exceeds_quarter` |
+| 《公司法》第68、73、116第1款、120、124条（`CompanyLawGovernance.lean`） | 过半数/二分之一以上/三分之二以上精确区分、库存股剔除单调性、董事会双过半与偶数僵局 | `strictMajority`, `atLeastHalf`, `twoThirdsOrMore`, `jscOrdinaryWithTreasury`, `boardQuorumMet`, `boardResolutionPasses` | `strictMajority_vs_atLeastHalf_even`, `twoThirds_implies_strictMajority`, `strictMajority_exclusive`, `jsc_treasury_exclusion_monotone_ordinary`, `jsc_treasury_exclusion_flips_outcome`, `board_invalid_inputs_rejected`, `board_majority_implies_quorum`, `board_even_deadlock` |
+| 《公司法》第139条（`CompanyLawGovernance.lean`） | 上市公司关联董事回避双门槛、不足三人提交股东会与四缺一实质全票门槛 | `RelatedBoardOutcome`, `listedRelatedBoardOutcome` | `art139_invalid_attendance_rejected`, `art139_lt3_unrelated_always_submits_to_shareholders`, `art139_insufficient_quorum_rejected`, `art139_four_unrelated_three_attending_requires_unanimous` |
+| 《公司法》第210条（`CompanyLawGovernance.lean`） | 法定公积金 50% 停提线全称跳变、差额补足单调口径与当年税后利润分配全额守恒 | `statReserveRequiredLiteral`, `statReserveRequiredCapped`, `maxDistributableLiteral`, `maxDistributableCapped` | `art210_literal_50pct_cliff_universal`, `art210_literal_50pct_cliff_concrete`, `art210_capped_monotone_distributable`, `art210_capped_agrees_away_from_cap`, `art210_profit_allocation_conserved` |
+| 《公司法》第214条第2款、第225条（`CompanyLawGovernance.lean`） | 任意+法定→资本公积金→简易减资严格补亏瀑布、减资完成瞬间禁红与 5 倍利润解禁门槛 | `LossCoverInput`, `LossCoverResult`, `coverLossWaterfall`, `canDistributeAfterSimpleReduction` | `loss_waterfall_conserved`, `loss_waterfall_no_simple_reduction_when_disabled`, `loss_waterfall_capital_reserve_priority`, `loss_waterfall_simple_reduction_priority`, `art225_post_reduction_blocks_immediate_dividend`, `art225_statutory_only_requires_5x_profit` |
+| 《公司法》第47、51、52、98、107、224第2款（`CompanyLawGovernance.lean`） | 催缴失权生命周期状态机全量 `Option` 边界、发信生效与到达起算时间差、45 日减资公告期窗口挤压 | `EquityState`, `stepPayFull`, `stepSendCallNotice`, `stepSendForfeitureNotice`, `stepDisposeWithin6Months`, `stepTriggerOtherShareholdersLiability`, `forfeitureObjectionDeadline`, `minCapReductionCompletionDay` | `art52_payFull_after_forfeiture_none`, `art52_short_grace_period_rejected`, `art52_call_requires_overdue_unpaid`, `art52_valid_call_transitions`, `art52_premature_forfeiture_rejected`, `art52_forfeiture_requires_valid_board_resolution`, `art52_forfeiture_requires_prior_call`, `art52_valid_forfeiture_transitions`, `art52_disposal_and_liability_exclusive`, `art52_forfeiture_effective_vs_objection_asymmetry`, `art52_art224_reduction_window_squeeze` |
 
 未建模事项：第 266 条第 2 款存量公司五年出资期限过渡安排（由国务院另行规定）、第 144–146 条类别股精细组合表决、上市证券监管细则以及一切需要公司登记机关或人民法院个案裁量的开放纹理条款（103 条）。

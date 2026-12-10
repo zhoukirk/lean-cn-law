@@ -9,6 +9,7 @@ open CnLaw.Semantics.Bankruptcy
 open CnLaw.Semantics.LaborDispute
 open CnLaw.Semantics.CivilProcedureAndCompensation
 open CnLaw.Semantics.CompanyLaw
+open CnLaw.Semantics.CompanyLawGovernance
 
 private def formatFen (fen : Nat) : String :=
   let yuan := fen / 100
@@ -162,4 +163,14 @@ def main : IO Unit := do
   IO.println s!"    - 第15条第3款特定全员回避（含为实际控制人担保且全部股东受其支配）: 现行内部通过={art15GuaranteePasses 0 0 0}, 补丁一致书面同意={art15GuaranteePatched 0 0 0 true}"
   IO.println s!"    - 第152条授权资本股本占比（初始100股，假设动态两轮[50,75]）: 总股本={repr (applyDynamicTranches 100 [50, 75])}, 静态允许={authCapStaticValid 100 [50, 75]}"
   IO.println s!"    - 第116条股份公司无最低出席门槛（限定前提下1亿股中仅1股出席赞成2/3特别决议）: 通过={jscResolutionPasses true 100_000_000 1 1}"
+  IO.println s!"    - 第73/124/139条与第116条第1款（治理表决增量）: 4人董事会2:2僵局={boardResolutionPasses 2 4 4}, 上市公司4名无关联董事3人出席2票赞成={repr (listedRelatedBoardOutcome 2 3 4)}, 剔除20%库存股后45/80通过={jscOrdinaryWithTreasury 45 100 20}"
+  let wf := coverLossWaterfall
+    { initialLossFen := 50_000_000
+      discReserveFen := 10_000_000
+      statReserveFen := 15_000_000
+      capReserveFen := 10_000_000
+      regCapitalFen := 100_000_000 } true
+  IO.println s!"    - 第210/214(2)/225条（公积金与补亏瀑布）: 差1分到50%字面提取={formatFen (statReserveRequiredLiteral 100_000_000 49_999_999 100_000_000)} vs 差额补足={formatFen (statReserveRequiredCapped 100_000_000 49_999_999 100_000_000)}; 简易减资补亏后即时可分红={canDistributeAfterSimpleReduction wf.remStat wf.remDisc wf.remRegCap}"
+  let st0 := EquityState.subscribed 100 30_000_000
+  IO.println s!"    - 第51/52/224条（催缴失权状态机）: 59日宽限期催缴={repr (stepSendCallNotice st0 101 59)}, 60日宽限期催缴成功={(stepSendCallNotice st0 101 60).isSome}, 失权第136日才决议减资最早完成日={minCapReductionCompletionDay 136 0} > 180"
   IO.println "======================================================================"

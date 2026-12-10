@@ -218,18 +218,21 @@
 
 ---
 
-## 五、第二阶段（v0.2）新增专题：《中华人民共和国公司法》（2023 修订，6 项新增发现）
+## 五、第二阶段（v0.2）新增专题：《中华人民共和国公司法》（2023 修订，7 项新增发现）
 
 > **版本说明**：本专题以国家法律法规数据库现行逐字文本——2023 年 12 月 29 日修订通过、2024 年 7 月 1 日起施行的《中华人民共和国公司法》（266 条）——为对象，并对照本仓库已收录的 2020 年《民法典担保制度解释》。最高法 2025 年 9 月发布的公司法司法解释（征求意见稿）尚未正式施行，本专题不对征求意见稿作形式化或评价；各项结论均为各节明确前提下的模型性质，司法实践中的目的解释与个案裁量仍以有权机关认定为准。
 
-在既有 15 项发现之外，本专题在 [`results/faults.json`](../results/faults.json) 中新增 **6 项**机器验证结果（全库累计 **21 项**）：**2 项立法技术瑕疵**、**3 项待解释填补的空白**、**1 项制度性差异设计**；另附第 115 条与第 159 条排期窗口观察，不计入缺陷表。
+在既有 15 项发现之外，本专题在 [`results/faults.json`](../results/faults.json) 中新增 **7 项**机器验证结果（全库累计 **22 项**）：**2 项立法技术瑕疵**、**4 项待解释填补的空白**、**1 项制度性差异设计**；另附第 115/159 条排期窗口与第 52/224 条失权程序窗口两项观察，不计入缺陷表。
 
 ### 专题五：《公司法》资本制度、公司治理与法律责任
 
-> ✅ **先说没有问题的部分（三项已证明成立的正面性质）**：
+> ✅ **先说没有问题的部分（六项已证明成立的正面性质与刚性不变量）**：
 > 1. **第214条第3款（法定公积金转增 25% 底线，任意有限轮次抗分拆）**：单轮及按新注册资本基数拆分为任意有限多轮转增，股东权益内部总额恒守恒，且累计转增无法绕过初始 25% 留存底线（[`art214_conversion_equity_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art214_arbitrary_rounds_cannot_exceed_single_round`](../CnLaw/Semantics/CompanyLaw.lean)）。
 > 2. **第142条第3款、第213条（无面额股入账守恒）**：至少二分之一股款计入注册资本、其余列为资本公积金，两项合计恒等于总股款，资本公积金占比永不超过二分之一（[`art142_no_par_conserved`](../CnLaw/Semantics/CompanyLaw.lean)）。
 > 3. **第236条第2款、第237条（非破产清算顺位与转破产分流）**：按清算费用、职工债权与社保补偿、税款、普通债务依次分配时总分配额恒守恒，股东受偿一分钱即意涵前序各项已全额清偿，并显式刻画资不抵债时依第 237 条转入破产清算的条件（[`art236_liquidation_conserved`](../CnLaw/Semantics/CompanyLaw.lean)、[`art236_shareholders_paid_implies_all_creditors_full`](../CnLaw/Semantics/CompanyLaw.lean)、[`art237_insolvent_leaves_zero_for_shareholders`](../CnLaw/Semantics/CompanyLaw.lean)）。
+> 4. **第73、116第1款、124、139条（董事会双过半、库存股剔除与关联董事回避）**：精确证明“三分之二以上”蕴含“过半数”、赞成与反对互斥、剔除公司库存股对普通决议单调不减、董事会全体过半数赞成蕴含出席过半数、偶数董事会 `k:k` 对半僵局，以及上市公司无关联董事不足 3 人必提交股东会（[`board_majority_implies_quorum`](../CnLaw/Semantics/CompanyLawGovernance.lean)、[`board_even_deadlock`](../CnLaw/Semantics/CompanyLawGovernance.lean)、[`art139_lt3_unrelated_always_submits_to_shareholders`](../CnLaw/Semantics/CompanyLawGovernance.lean)、[`jsc_treasury_exclusion_monotone_ordinary`](../CnLaw/Semantics/CompanyLawGovernance.lean)）。
+> 5. **第210条、第214条第2款、第225条（利润分配守恒、严格补亏瀑布与简易减资分红禁令）**：当年税后利润补亏、提公积金与可分配利润总和恒守恒；按“任意+法定公积金 → 资本公积金 → 简易减资”瀑布补亏时亏损总额守恒、两级顺位前置严格清零；触发第 225 条简易减资完成瞬间必然禁止分红，不另提任意公积金时仅靠 10% 法定公积金解禁至少需累计 5 倍新注册资本税后利润（[`art210_profit_allocation_conserved`](../CnLaw/Semantics/CompanyLawGovernance.lean)、[`loss_waterfall_conserved`](../CnLaw/Semantics/CompanyLawGovernance.lean)、[`loss_waterfall_simple_reduction_priority`](../CnLaw/Semantics/CompanyLawGovernance.lean)、[`art225_post_reduction_blocks_immediate_dividend`](../CnLaw/Semantics/CompanyLawGovernance.lean)、[`art225_statutory_only_requires_5x_profit`](../CnLaw/Semantics/CompanyLawGovernance.lean)）。
+> 6. **第47、51、52条（催缴失权生命周期状态机）**：完整形式化逾期催缴（宽限期 ≥ 60 日）→ 宽限期满经董事会有效决议发出失权通知 → 6 个月处置或逾期其他股东补缴的状态迁移，并全称证明不足 60 日宽限期、宽限期未满、未获董事会决议或跳步失权均被拦截（[`art52_short_grace_period_rejected`](../CnLaw/Semantics/CompanyLawGovernance.lean)、[`art52_premature_forfeiture_rejected`](../CnLaw/Semantics/CompanyLawGovernance.lean)、[`art52_forfeiture_requires_valid_board_resolution`](../CnLaw/Semantics/CompanyLawGovernance.lean)、[`art52_disposal_and_liability_exclusive`](../CnLaw/Semantics/CompanyLawGovernance.lean)）。
 
 #### 16. 【立法技术瑕疵】第265条第（二）项：“超过 50%”与“低于 50%”之间，恰好 50% 在字面上落空
 - **法条原文**（《公司法》第二百六十五条第（二）项）：
@@ -278,8 +281,17 @@
 - **性质甄别与对比**：在依法合规通知、章程未另设门槛且不涉及类别股或回避表决等特别规则的前提下，股份公司股东会仅以出席会议的表决权为分母，未像第 66 条有限责任公司那样以总表决权为分母，也未像第 103 条成立大会那样要求过半数认股人出席（成立大会双重过半意味着赞成票恒超过总表决权的 25%）。极端情形下，1 亿股中只有 1 股出席并投赞成票也能达到 2/3 门槛。这属于条文设定的非对称规则，股权分散或对出席率敏感的非公众股份公司可在公司章程中自行加设出席门槛。
 - **Lean 4 证明**：[`art116_zero_quorum_single_share_passes`](../CnLaw/Semantics/CompanyLaw.lean) 与 [`art103_founding_meeting_exceeds_quarter`](../CnLaw/Semantics/CompanyLaw.lean)。
 
+#### 22. 【解释/会计口径待明确空白】第210条第1款：法定公积金 50% 停提线的“字面全提 10%”临界跳变
+- **法条原文**（《公司法》第二百一十条第一款）：
+  > “公司分配当年税后利润时，应当提取利润的百分之十列入公司法定公积金。公司法定公积金累计额为公司注册资本的百分之五十以上的，可以不再提取。”
+- **问题所在**：当提取前法定公积金累计额**略低于**注册资本 50%（例如仅差 1 分）且当年利润的 10% 超过补足差额时，条文未明示应当“仅补足至注册资本的 50% 即可停提”，还是必须“足额提取当年利润的 10%”。我们全称证明：在字面全提 10% 口径下，对任意注册资本 `≥ 2` 分、补亏后利润 `≥ 10` 分，法定公积金从 `⌈regCap/2⌉ - 1` 增至 `⌈regCap/2⌉`（多 1 分钱）时，法定强制提取额骤降 `profit / 10`，最大可分配利润发生等额阶梯跃升（例如注册资本 100 万元、当年税后利润 100 万元：499,999.99 元需提 10 万元，500,000.00 元可提 0 元，差 1 分可分配利润相差 **10 万元**）；而采用“差额补足至 50%”口径后，最大可分配利润全局单调不减，且在已达 50% 或未触及封顶时与字面口径零回归。
+- **Lean 4 证明**：[`art210_literal_50pct_cliff_universal`](../CnLaw/Semantics/CompanyLawGovernance.lean)、[`art210_literal_50pct_cliff_concrete`](../CnLaw/Semantics/CompanyLawGovernance.lean)、[`art210_capped_monotone_distributable`](../CnLaw/Semantics/CompanyLawGovernance.lean) 与 [`art210_capped_agrees_away_from_cap`](../CnLaw/Semantics/CompanyLawGovernance.lean)。
+
 > 💡 **附注：第115条第1款与第159条第2款的临时股东会排期窗口观察（不计入缺陷表）**  
 > 第 115 条第 1 款要求临时股东会至少提前 **15 日**通知，第 159 条第 2 款前句要求非上市股份公司在股东会召开前 **20 日内**不得变更股东名册。15 日是最短通知期限——公司主动提前 **20 日以上**通知即可同时满足两条（例如第 30 日开会、第 10 日通知、第 9 日过户互不重叠，[`art159_egm_20day_notice_avoids_overlap`](../CnLaw/Semantics/CompanyLaw.lean)）；若恰好提前 15 日通知，则通知前第 1 至 5 日与名册冻结窗口在时间上重合（[`art159_egm_15day_overlaps_freeze_window`](../CnLaw/Semantics/CompanyLaw.lean)）。通知义务与名册冻结各自承担不同程序功能，窗口重合本身不足以推出立法错误，故不列为 `legislativeDefect`。
+
+> 💡 **附注：第52条第1–3款与第224条第2款的失权时间差与减资窗口挤压观察（不计入缺陷表）**  
+> 第 52 条第 1 款规定失权自书面失权通知**发出之日**生效，而第 3 款规定股东异议起诉 30 日自**接到**通知之日起算，邮寄在途耗时使生效日严格早于异议期起算日（[`art52_forfeiture_effective_vs_objection_asymmetry`](../CnLaw/Semantics/CompanyLawGovernance.lean)）；此外，失权股权若选择走第 224 条第 2 款一般减资注销，即使决议当日立即公告也须等待 **45 日**未接通知债权人异议期，故在 180 日（6 个月）处置期内拖至第 136 日及以后才作出减资决议必将超期（[`art52_art224_reduction_window_squeeze`](../CnLaw/Semantics/CompanyLawGovernance.lean)），实务中须提前启动减资决议。
 
 ---
 

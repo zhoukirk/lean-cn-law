@@ -8,4 +8,4 @@ logic,non-monotone-cliff,proved,2
 logic,option-trap,proved,1
 logic,partial-order-deadlock,proved,2
 logic,penalty-inversion,proved,1
-logic,step-jump,proved,2
+logic,step-jump,proved,3

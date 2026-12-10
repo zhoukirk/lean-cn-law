@@ -388,6 +388,22 @@ SEMANTIC_FAULTS: List[Dict[str, Any]] = [
         "lean_file": "CnLaw/Semantics/CompanyLaw.lean",
         "featured": False,
     },
+    {
+        "seed": "company-210-50pct-reserve-boundary",
+        "family": "logic",
+        "kind": "step-jump",
+        "basis": "proved",
+        "taxonomy": "interpretiveGap",
+        "citation_zh": "《公司法》第二百一十条第一款",
+        "provision_id": "/cn/law/company_law/art210/p1",
+        "words": "公司分配当年税后利润时，应当提取利润的百分之十列入公司法定公积金。公司法定公积金累计额为公司注册资本的百分之五十以上的，可以不再提取。",
+        "target_citation": "",
+        "explanation_zh": "当法定公积金累计额距注册资本50%仅差1分时，字面按“未达50%即全提利润10%”口径会造成可分配利润在50%节点发生阶梯跃升（100万注册资本/100万利润时相差10万元）；按“差额补足至50%”口径则经证明全局单调且在远离阈值时零回归，亟待会计与司法实务统一明确口径。",
+        "explanation_en": "One fen below the 50% registered-capital threshold, literally extracting 10% of annual profit produces a universal step jump in distributable profit (100k RMB on 1M capital/profit), whereas the capped top-up interpretation is proved globally monotone with zero regression away from the cap.",
+        "lean_decl": "CnLaw.Semantics.CompanyLawGovernance.art210_literal_50pct_cliff_universal",
+        "lean_file": "CnLaw/Semantics/CompanyLawGovernance.lean",
+        "featured": False,
+    },
 ]
 
 

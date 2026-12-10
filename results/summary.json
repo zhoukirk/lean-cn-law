@@ -1,11 +1,11 @@
 {
-  "total_faults": 21,
-  "proved": 21,
+  "total_faults": 22,
+  "proved": 22,
   "mechanical": 0,
   "reading": 0,
   "by_taxonomy": {
     "legislativeDefect": 8,
-    "interpretiveGap": 8,
+    "interpretiveGap": 9,
     "constructiveLeave": 5
   },
   "breakdown": [
@@ -67,7 +67,7 @@
       "family": "logic",
       "kind": "step-jump",
       "basis": "proved",
-      "count": 2
+      "count": 3
     }
   ]
 }

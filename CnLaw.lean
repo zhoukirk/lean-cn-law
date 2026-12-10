@@ -18,3 +18,4 @@ import CnLaw.Semantics.Bankruptcy
 import CnLaw.Semantics.LaborDispute
 import CnLaw.Semantics.CivilProcedureAndCompensation
 import CnLaw.Semantics.CompanyLaw
+import CnLaw.Semantics.CompanyLawGovernance
